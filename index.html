@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Love</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fdfcf0; /* Krem estetik */
+            --accent-color: #d4a373; /* Cokelat emas */
+            --text-color: #5c554e;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow: hidden;
+        }
+
+        /* Container Horizontal */
+        .main-container {
+            display: flex;
+            width: 1100vw; /* 11 halaman x 100 */
+            height: 100vh;
+            transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        section {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            box-sizing: border-box;
+            text-align: center;
+            position: relative;
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 4rem; margin-bottom: 10px; color: var(--accent-color); }
+        h2 { font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: var(--accent-color); }
+        p { font-size: 1.1rem; line-height: 1.8; max-width: 600px; }
+
+        /* Musik & Navigasi */
+        .controls {
+            position: fixed; bottom: 30px; width: 100%;
+            display: flex; justify-content: center; gap: 20px; z-index: 100;
+        }
+        .btn {
+            background: white; border: 1px solid var(--accent-color);
+            padding: 10px 20px; border-radius: 25px; cursor: pointer;
+            transition: 0.3s; font-weight: bold; color: var(--accent-color);
+        }
+        .btn:hover { background: var(--accent-color); color: white; }
+
+        /* Dekorasi */
+        .photo-frame {
+            width: 280px; height: 350px; background: white;
+            padding: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transform: rotate(-3deg); margin: 20px;
+        }
+        .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .floating { animation: float 3s ease-in-out infinite; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Balon untuk Ultah */
+        .balloon { font-size: 2rem; position: absolute; bottom: -50px; animation: rise 5s linear infinite; }
+        @keyframes rise {
+            to { transform: translateY(-110vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgm" loop>
+        <source src="mencintaimu.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="main-container" id="container">
+        <section>
+            <h1 class="floating">Halo Sayang...</h1>
+            <p>Hari ini ada sesuatu yang spesial, coba klik tombol di bawah pelan-pelan ya.</p>
+        </section>
+
+        <section>
+            <div style="font-size: 4rem;">🎂</div>
+            <h1>Happy Birthday!</h1>
+            <h2>[Zildjian Rizky Pratama]</h2>
+            <p>Semesta pasti sedang tersenyum hari ini.</p>
+        </section>
+
+        <section>
+            <div class="photo-frame">
+                <img src="rizky_jogja.jpg" alt="Foto Kenangan">
+            </div>
+            <p>"Ingat foto ini? Ini pertama kalinya aku sadar kalau senyummu itu favoritku."</p>
+        </section>
+
+        <section>
+            <h2>Terima Kasih</h2>
+            <p>Terima kasih sudah lahir ke dunia. Terima kasih sudah menjadi alasan aku semangat setiap pagi. Dunia jadi jauh lebih indah karena ada kamu di dalamnya.</p>
+        </section>
+
+        <section>
+            <div class="photo-frame" style="transform: rotate(3deg);">
+                <img src="firstdate.png" alt="Foto Kenangan">
+            </div>
+            <p>"Setiap momen bersamamu adalah bagian terbaik dari hidupku."</p>
+        </section>
+
+        <section>
+            <h2>Doaku Untukmu</h2>
+            <p>Semoga di usia ini, langkahmu makin ringan, hatimu makin luas, dan semua mimpi yang sering kamu ceritakan ke aku, satu per satu jadi nyata.</p>
+        </section>
+
+        <section>
+            <div class="photo-frame">
+                <img src="fotomoment.jpg" alt="Foto Kenangan">
+            </div>
+            <p>"Tetap jadi kamu yang seperti ini ya? Yang sabar, yang baik, dan yang selalu bikin aku merasa beruntung."</p>
+        </section>
+
+        <section>
+            <h2>Psstt...</h2>
+            <p>Jangan cepat tua ya (tapi bohong), bercanda kok! Yang penting makin dewasa dan jangan pernah bosan dengerin ceritaku yang nggak jelas ini.</p>
+            <div style="font-size: 3rem;">😜❤️</div>
+        </section>
+
+        <section>
+            <h2>I'm Here For You</h2>
+            <p>Apapun yang terjadi nanti, di hari sedih atau bahagia, aku janji bakal tetap ada di sini. Jadi rumah tempat kamu pulang.</p>
+        </section>
+
+        <section id="balloons-trigger">
+            <h1>Make a Wish!</h1>
+            <div style="font-size: 5rem; cursor: pointer;" onclick="popBalloons()">🎂</div>
+            <p>(Klik kuenya buat keluarin balon!)</p>
+        </section>
+
+        <section>
+            <h2>Love You Always</h2>
+            <p>Tulis keinginanmu di bawah sini, nanti aku usahakan kabulkan!</p>
+            <div style="margin-top: 20px;">
+                <input type="text" id="wish" placeholder="Keinginanku hari ini..." style="padding: 10px; border-radius: 10px; border: 1px solid #ccc; width: 250px;">
+                <button class="btn" onclick="alert('Pesan terkirim ke hatiku! ❤️')">Kirim</button>
+            </div>
+        </section>
+    </div>
+
+    <div class="controls">
+        <button class="btn" onclick="prevPage()">Kembali</button>
+        <button class="btn" onclick="toggleMusic()" id="mBtn">Mulai Musik 🎵</button>
+        <button class="btn" onclick="nextPage()">Lanjut</button>
+    </div>
+
+    <script>
+        let currentPage = 0;
+        const totalPages = 11;
+        const container = document.getElementById('container');
+        const song = document.getElementById('bgm');
+
+        function nextPage() {
+            if (currentPage < totalPages - 1) {
+                currentPage++;
+                updatePage();
+            }
+        }
+
+        function prevPage() {
+            if (currentPage > 0) {
+                currentPage--;
+                updatePage();
+            }
+        }
+
+        function updatePage() {
+            container.style.transform = `translateX(-${currentPage * 100}vw)`;
+        }
+
+        function toggleMusic() {
+            if (song.paused) {
+                song.play();
+                document.getElementById('mBtn').innerText = "Matikan Musik 🔇";
+            } else {
+                song.pause();
+                document.getElementById('mBtn').innerText = "Mulai Musik 🎵";
+            }
+        }
+
+        function popBalloons() {
+            for (let i = 0; i < 20; i++) {
+                const b = document.createElement('div');
+                b.className = 'balloon';
+                b.innerHTML = ['🎈','💖','✨','🌸'][Math.floor(Math.random() * 4)];
+                b.style.left = Math.random() * 100 + 'vw';
+                b.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(b);
+                setTimeout(() => b.remove(), 5000);
+            }
+        }
+    </script>
+</body>
+</html>
